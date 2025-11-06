@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="formstyle.css">
+
+<!-- Title Page -->
+<title>Home Page - My Lab #4 (Form)</title>
+
+<!-- Icons & Fonts -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+<body>
+
+
+<!-- Form Section -->
+
+<section class="my-form">
+  <header class="form-header">
+    <h1>Portfolio Contact Page</h1>
+    <div class="form-shot">
+			<img src="form.png"  alt="Form Image">
+		</div>
+    <br>
+   <h2>Contact Me!</h2>
+  </header>
+  
+   <form class="form-content">
+
+      <label for="1name"><i class="fa-solid fa-user"></i> <b> First Name:</b></label>
+      <input type="text" id="1name" name="1name" placeholder="First name">
+      <!-- Ask for first name -->
+      <br>
+      <label for="2name"><b>  Last Name:</b></label>
+      <input type="text" id="2name" name="2name" placeholder="Last name">
+      <!-- Asks for last name -->
+      <br>
+      <label for="remail"><i class="fa-solid fa-envelope"></i><b> Email:</b></label>
+      <input type="email" id="remail" name="remail" placeholder="Email address">
+      <!-- Asks for email address -->
+      <br>
+      <label for="rmessage"><i class="fa-solid fa-comment-dots"></i><b> Message:</b></label>
+      <!-- Asks for the subect/message -->
+      <textarea id="rmessage" name="rmessage" placeholder="Write Your Message Here..."></textarea>
+
+      <!-- Pi Captcha -->
+      <!-- Hint: It's 3.14159265358979... Unless anybody knows by heart, which I hope nobody does... -->
+      <div class="pi-captcha">
+        <p><strong>Warning! ⚠️</strong><b> To prove you are <u>human</u>, please input the first <i>15 digits of pi</i> :</b></p>
+        <!-- Human detector -->
+        <label for="pi"><b> Enter digits here:</b></label>
+        <input type="text" id="pi" placeholder="" required>
+        <!-- If the captcha is not filled out, the required attribute will show a warning, saying that it cannot be submitted before it is filled out -->
+      </div>
+
+      <!-- Special Information -->
+      <!-- Asks whether it is a general inquiry or reporting a bug in my portfolio webpage -->
+      <div class="special-info">
+        <h3>What Type of Message is this?</i></h3>
+
+      <label for="formType"><i class="fa-solid fa-list"></i><b> Message Type:</b></label>
+        <select id="formType" name="formType">
+          <!-- User enters the type of message it is -->
+          <option value="Inquiry">General Inquiry / Message</option>
+          <option value="bug">Reporting a Bug!</option>
+        </select>
+        <br></br>
+        <label for="content-notes"><i class="fa-solid fa-clipboard"></i><b> Notes:</b></label>
+        <textarea id="content-notes" name="content-notes" placeholder="Add your notes here..."></textarea>
+      </div>
+
+      <!-- Buttons (submit and reset button) -->
+      <div class="buttons">
+      <button type="submit" class="submit-btn">Submit</button>
+      <button type="reset" class="reset-btn">Reset</button>
+    </div>
+  </form>
+</section>

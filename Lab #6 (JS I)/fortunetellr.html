@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COSC 122 Lab #6 pt.2</title>
+
+<!-- CSS portion of the code, to make the aesthetics all fancy-->
+  <style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap');
+
+    body {
+      font-family: "Sour Gummy", sans-serif;
+      background-image: url(forbg1.jpg);
+      background-repeat: no-repeat;
+      background-color: black;
+      background-size: cover;
+      background-position: center;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      padding-top: 90px;
+      height: 100vh;
+    }
+
+    .container {
+    background: #0b061e;
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 400px;
+    }
+
+    .box {
+    margin-bottom: 20px;
+    text-align: left;
+    padding: 0 20px;
+    }
+
+    
+    h1, h3 {
+    color: white;
+    font-family: "Great Vibes";
+    text-align: center;
+    font-size: 45px;
+    }
+
+    label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: white;
+    }
+
+    input {
+    width: 95%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+    }
+
+    button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background-color: #620755;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    /* Changes the cursor to a pointer only for the button */
+    cursor: pointer;
+    font-size: 1.2rem;
+    }
+  </style>
+</head>
+
+<body>
+<!-- HTML and JavaScript portion of the code -->
+
+<!-- Form Container -->
+<div class="container">
+
+    <h1>Fortune Teller</h1>
+
+    <div class="box">
+      <label for="name">Name: </label>
+      <input id="name" placeholder="Please enter your first name">
+    </div>
+
+    <div class="box">
+      <label for="number">Enter a Number: </label>
+      <input id="number" placeholder="Please enter a number between 1 - 100">
+    </div>
+    
+    <br><br>
+
+    <button onclick="seeFortune()">Reveal Your Fortune!</button>
+
+  </div>
+
+  <script>
+    function seeFortune() {
+
+        // Gets user inputs // 
+        let fortune = "";
+        let name = document.getElementById("name").value;
+        let fortNum = Number(document.getElementById("number").value);
+
+        // If the number is between 1 - 20, it will say one specific fortune and so on //
+
+        if (fortNum <= 20 && fortNum >= 0) {
+            fortune = "You have a bright future ahead filled with exciting adventures.";
+        }
+
+        else if (fortNum <= 40 && fortNum >= 21) {
+            fortune = "Unexpected challenges may arise, but you'll handle them with grace.";
+        }  
+
+        else if (fortNum <= 60 && fortNum >= 41) {
+            fortune = "Your hard work will soon pay off, bringing success and happiness.";
+        }
+
+        else if (fortNum <= 80 && fortNum >= 61) {
+            fortune = "A pleasant surprise is on the horizon, bringing joy and laughter.";
+        }
+
+        else if (fortNum <= 100 && fortNum >= 81) {
+            fortune = "Great things are coming your way, and luck is on your side.";
+        }
+
+        else {
+          alert("Error! Please choose a number between 1 and 100");
+          return;
+        }
+
+        // Validation check to see if the number is less than one, more than 100 or not a number // 
+      
+       
+        // Window alert to show the output //
+        window.alert(
+        `Name: ${name} \n` +
+        `Chosen number: ${fortNum}\n`+
+        `Fortune message: ${fortune}`
+        );
+  }
+</script>
+
+</body>
+</html>

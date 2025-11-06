@@ -1,0 +1,89 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: url('background.png') no-repeat center center fixed;
+    background-size: cover;
+    z-index: -1;
+}
+
+.plane{
+    height: 200px;
+    width: 150px;
+    position: fixed;
+    top: 40vh;
+    left: 30vw;
+    z-index: 100;
+}
+
+.message {
+    position: absolute;
+    z-index: 10;
+    color: black;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.messageStyle {
+    background: white;
+    padding: 30px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    border-radius: 5%;
+}
+
+.score {
+    position: fixed;
+    z-index: 10px;
+    height: 10vh;
+    font-size: 10vh;
+    font-weight: 100;
+    color: white;
+    -webkit-text-stroke-width: 2px;
+    -webkit-text-stroke-color: black;
+    top: 0;
+    left: 0;
+    margin: 10px;
+}
+
+.score_val{
+    color: gold;
+    font-weight: bold;
+}
+@media only screen and (max-width: 1080px){
+    .message{
+        font-size: 50px;
+        top: 50%;
+        white-space: nowrap;
+    }
+
+    .score{
+        font-size: 8vh;
+    }
+
+    .plane{
+        width: 120px;
+        height: 90px;
+    }
+
+}
+.building_sprite{
+        position: fixed;
+        top: 40vh;
+        left: 90vw;
+        height: 70vh;
+        width: 6vw;
+        background: url('building.png') no-repeat center center;
+        background-size: cover;
+        border: none;
+        z-index: 50;
+    }

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COSC 122 Lab #6 pt.1</title>
+<!-- CSS portion of the code, to make the aesthetics all fancy-->
+  <style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Sofia&display=swap');
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1D293D;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+    }
+
+    .header-img {
+    width: 100%;
+    height: 200px;
+    background-image: url("stockrest.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 50% 65%;
+    }
+
+    h1, h3 {
+    font-family: 'Sofia';
+    text-align: center;
+    }
+
+    .box {
+    margin-bottom: 20px;
+    text-align: left;
+    padding: 0 20px;
+    }
+
+    label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #1D293D;
+    }
+
+    input {
+    width: 95%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+    }
+
+    .container {
+    background: #f8fafc;
+    width: 90%;
+    max-width: 600px;
+    max-height: 585px;
+    margin-top: 75px; 
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 25px;
+    }
+
+    h2 {
+    font-family:'Times New Roman', Times, serif ;
+    margin-bottom: 20px;
+    color: #1D293D
+    }
+
+    button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background-color: #05DF72;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    /* Changes the cursor to a pointer only for the button */
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+  </style>
+</head>
+
+<body>
+<!-- HTML and JavaScript portion of the code -->
+
+<!-- Form Container -->
+<div class="container">
+    <div class="header-img"></div>
+
+    <h1>Food Bill Calculator</h1>
+
+    <div class="box">
+      <label for="bill">Bill Amount ($):</label>
+      <input id="bill" placeholder="Enter bill amount">
+    </div>
+
+    <div class="box">
+      <label for="tip">Tip Percentage (%):</label>
+      <input id="tip" placeholder="Enter tip percentage">
+    </div>
+
+    <div class="box">
+      <label for="people">Number of People Splitting the Bill:</label>
+      <input id="people" placeholder="Enter number of people">
+    </div>
+
+    <button onclick="calcFoodBill()">Calculate</button>
+  </div>
+
+
+
+  <!-- Javascript portion of the code, will be calculating the total food bill -->
+<script>
+    function calcFoodBill() {
+        // Rembember to use the num.toFixed(2); method to round the string to 2 decimals! // 
+
+        // Gets user inputs //
+            let bill = Number(document.getElementById("bill").value);
+            let tip = Number(document.getElementById("tip").value);
+            let people = Number(document.getElementById("people").value);
+
+        // Calculations // 
+            let tipAmount = bill * (tip / 100);
+            // Calculates the tip amount and the converts the percentage into a decimal, ex. 20% becomes 0.20 // 
+            let totalBill = bill + tipAmount;
+            // totalBill is bill + the tipAmount // 
+            let perPerson = totalBill / people;
+            // perPerson is totalBill divided by the number of people attending// 
+
+    window.alert(
+      `Total Bill: $${totalBill.toFixed(2)}\n` +
+      `Tip: $${tipAmount.toFixed(2)}\n` +
+      `Per Person: $${perPerson.toFixed(2)}`
+    );
+  }
+</script>
+
+</body>
+</html>

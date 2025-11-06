@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COSC 122 Lab #7</title>
+
+<style>
+    /* CSS Styling */
+
+    body {
+        text-align: center;
+        justify-content: center;
+        background-color: #E8E6E6;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 8vh;
+    }
+
+    button {
+        background-color: green;
+        color: black;
+        padding: 6px 12px;
+        border-radius: 10px;
+        cursor: pointer;   
+    }
+
+    button:hover {
+        background-color: darkgreen;
+    }
+
+    footer {
+        color: lightslategrey;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        font-size: 0.9rem;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- JavaScript & HTML code -->
+
+<script> 
+
+    // Prompt to get the user's name //
+    function getUserName() {
+        let name = prompt("Please enter your full name:");
+        return name;
+    }
+
+    // Prompt to get the user's age //
+    function getUserAge() {
+        let age = Number(prompt("Please enter your age:"));
+        return age;
+    }
+
+    // Prompt to get the user's birth year //
+    function getUserBirthYear() {
+        let birthYear = Number(prompt("Please enter your birth year (YYYY):"));
+        return birthYear;
+    }
+
+    // Function to evaluate the user's name //
+    function evaluateName(name) {
+        let message = "";
+
+        // If name length is more than/equal to 15,it will display " "//
+        if (name.length >= 15) {
+            message = "Wow, you have a legendary name!";
+        }
+
+        // If name length is less than/equal to 14 and equal to/less than 1, it will display " "// 
+        else if (name.length <= 14 && name.length >= 1) {
+            message = "You have a short and sweet name!"
+        }
+
+        // If the name length is 0, it will display " "//
+        else {
+            message = "Error! please enter a valid name"
+        }
+
+        // Displays message on main page //
+        document.getElementById("output").innerHTML = `<p>${message}</p>`;
+    }
+
+    // Function to check the birthday of the user //
+    function checkBirthday(year, age) {
+        const currentYear = new Date().getFullYear();
+        // https://www.w3schools.com/js/js_date_methods.asp //
+        let message = "";
+
+        // If currentYear - year > age, they have already had their birthday //
+        if (currentYear - year > age ) {
+            message = "You have already celebrated your birthday this year!";
+        }
+
+        else if (currentYear - year == age) {
+            message = "You have not celebrated your birthday this year";
+        }
+
+        else {
+            message = "Error! please enter a valid age and/or birth year";
+        }
+
+        // Displays message on main page //
+        document.getElementById("output").innerHTML += `<p>${message}</p>`;
+
+    }
+
+
+    function createTimeline(birthYear) {
+
+        // Forgot this and spent ages troubleshooting.... smh //
+        let message = "";
+        
+        const currentYear = new Date().getFullYear();
+        // https://www.w3schools.com/js/js_date_methods.asp //
+
+        // Lets the current year index be 2024, as per the rubric states // 
+
+        // Decrements i to go down until the user's birth Year // 
+
+        for (let i = 2024; i >= birthYear; i--) {
+            message += `<p>${i}</p>`;
+        }
+
+        // Displays message on main page //
+        document.getElementById("output").innerHTML += message;
+
+    }
+
+function runProgram() {
+
+    //Calls all the functions //
+    let name = getUserName();
+    let age = getUserAge();
+    let birthYear = getUserBirthYear();
+
+    // Checks to see if all evaluations work //
+    evaluateName(name);
+    checkBirthday(birthYear, age);
+    createTimeline(birthYear);
+    }
+
+</script>
+
+    <!-- Page Title -->
+    <h1>User Info Program</h1>
+
+    <!-- Button to run different functions of in the program -->
+    <button onclick="runProgram()">Run Program</button>
+
+    <!-- Output -->
+    <br><br>
+    <div id="output"></div>
+
+    <footer>
+	<p>&copy; 2025 Erick Caraveo. Please steal from this awesome site and make 1&cent; off my code.</p>
+    </footer>
+
+</body>
+</html>
