@@ -97,11 +97,11 @@
 
         // If currentYear - year > age, they have already had their birthday //
         if (currentYear - year > age ) {
-            message = "You have already celebrated your birthday this year!";
+            message = "You have not celebrated your birthday this year";
         }
 
         else if (currentYear - year == age) {
-            message = "You have not celebrated your birthday this year";
+            message =  "You have already celebrated your birthday this year!";
         }
 
         else {
@@ -118,15 +118,12 @@
 
         // Forgot this and spent ages troubleshooting.... smh //
         let message = "";
-        
-        const currentYear = new Date().getFullYear();
-        // https://www.w3schools.com/js/js_date_methods.asp //
 
         // Lets the current year index be 2024, as per the rubric states // 
 
         // Decrements i to go down until the user's birth Year // 
 
-        for (let i = 2024; i >= birthYear; i--) {
+        for (let i = 2025; i >= birthYear; i--) {
             message += `<p>${i}</p>`;
         }
 
@@ -141,8 +138,7 @@ function runProgram() {
     let name = getUserName();
     let age = getUserAge();
     let birthYear = getUserBirthYear();
-
-    // Checks to see if all evaluations work //
+    
     evaluateName(name);
     checkBirthday(birthYear, age);
     createTimeline(birthYear);
